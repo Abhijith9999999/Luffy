@@ -1,13 +1,14 @@
 'use client';
 
 import { Award, ChevronDown, Download, ExternalLink, Github, Linkedin, Mail, MapPin, Star } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const Portfolio = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [scrollY, setScrollY] = useState(0);
   const [currentSection, setCurrentSection] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
+  const navRefs = useRef([]);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoaded(true), 100);
@@ -41,14 +42,14 @@ const Portfolio = () => {
   }, []);
 
   const skills = [
-    { name: "Swift & SwiftUI", level: 95, color: "from-orange-400 to-red-500" },
+    { name: "Python", level: 95, color: "from-orange-400 to-red-500" },
     { name: "React Native", level: 90, color: "from-blue-400 to-blue-600" },
-    { name: "JavaScript/TypeScript", level: 92, color: "from-yellow-400 to-orange-500" },
-    { name: "Python", level: 88, color: "from-green-400 to-blue-500" },
+    { name: "PostgreSQL", level: 92, color: "from-yellow-400 to-orange-500" },
+    { name: "Apache Spark", level: 88, color: "from-green-400 to-blue-500" },
     { name: "Java SpringBoot", level: 85, color: "from-red-400 to-pink-500" },
-    { name: "Node.js", level: 87, color: "from-green-400 to-green-600" },
+    { name: "Scala", level: 87, color: "from-green-400 to-green-600" },
     { name: "AWS & Cloud", level: 82, color: "from-purple-400 to-pink-500" },
-    { name: "AI/ML Integration", level: 80, color: "from-indigo-400 to-purple-600" }
+    { name: "AI/ML Integration", level: 90, color: "from-indigo-400 to-purple-600" }
   ];
 
   const experiences = [
@@ -83,7 +84,7 @@ const Portfolio = () => {
       color: "from-purple-500 to-pink-600",
       achievements: [
         { text: "Reduced release cycle time", metric: "30%" },
-        { text: "Cross-platform development", metric: "100%" },
+        { text: "Production Ready Features", metric: "100%" },
         { text: "API performance optimization", metric: "40%" },
         { text: "CI/CD pipeline efficiency", metric: "25%" }
       ]
@@ -159,7 +160,7 @@ const Portfolio = () => {
        <div className="flex space-x-4 sm:space-x-6">
             {['Intro', 'About', 'Education', 'Experience', 'Skills', 'Projects'].map((section, index) => (
               <button
-                ref={(el) => (navRefs.current[index] = el)}  
+              ref={(el) => (navRefs.current[index] = el)}  
                 key={section}
                 onClick={() => scrollToSection(index)}
                 className={`relative px-4 py-2 rounded-full transition-all duration-300 ${
@@ -191,8 +192,8 @@ const Portfolio = () => {
           
           <FloatingCard delay={700}>
             <p className="text-2xl md:text-3xl mb-8 text-gray-300 font-light">
-              Crafting <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent font-semibold">exceptional digital experiences</span>
-              <br />with Swift,Kotlin,React & AI
+              Crafting <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent font-semibold">exceptional Tech experiences</span>
+              <br />with Python,React & AI
             </p>
           </FloatingCard>
 
@@ -204,7 +205,7 @@ const Portfolio = () => {
               </div>
               <div className="flex items-center space-x-2 bg-white/10 backdrop-blur-md rounded-full px-4 py-2 border border-white/20">
                 <Mail size={16} className="text-purple-400" />
-                <span className="text-sm">gvpabhijith@gmail.com</span>
+                <span className="text-sm">abhijithgentela@gmail.com</span>
               </div>
             </div>
           </FloatingCard>
@@ -212,7 +213,7 @@ const Portfolio = () => {
           <FloatingCard delay={1100}>
             <div className="flex justify-center space-x-4">
               <a 
-                href="IOS Resume.pdf" 
+               href="/MYeResume.pdf"
                 download="Abhijith_Gentela_Resume.pdf"
                 className="group relative px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-blue-500/25 inline-block"
               >
@@ -258,15 +259,13 @@ const Portfolio = () => {
                   Transforming ideas into exceptional digital experiences through code.
                 </p>
                 <p>
-                  I'm a results-driven Software Engineer specializing in <span className="text-blue-400 font-semibold">Swift & SwiftUI</span>, 
-                  building production-ready iOS applications that users love. With expertise spanning from 
-                  <span className="text-purple-400 font-semibold"> mobile development</span> to 
-                  <span className="text-green-400 font-semibold"> AI integration</span>, I create scalable solutions that make a real impact.
+                  I'm a results-driven Software Engineer specializing in <span className="text-blue-400 font-semibold">React,Python </span>, 
+                  building scalable enterprise applications that deliver real impact. With expertise spanning  
+                  <span className="text-purple-400 font-semibold"> full stack development and CI/CD automation</span> to 
+                  <span className="text-green-400 font-semibold"> AI integration</span>, I create high-performance solutions that users love.
                 </p>
                 <p>
-                  My passion lies in crafting intuitive user experiences backed by robust, high-performance architecture. 
-                  Whether it's reducing processing time by 50% or achieving 100% team adoption, I deliver measurable results 
-                  through innovative problem-solving.
+                  My passion lies in crafting robust applications backed by efficient architecture and automation. Whether it's improving system reliability by 30%, accelerating data processing by 50%, or optimizing API performance by 40%, I deliver measurable results through innovative problem-solving and collaborative teamwork.
                 </p>
               </div>
             </FloatingCard>
